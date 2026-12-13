@@ -1,0 +1,38 @@
+name: Restrict issue creation
+
+# Opportunities are opened by maintainers only. Anyone can comment.
+# Issues opened by anyone else are closed with a pointer to the README.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  restrict:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close issues opened by non-maintainers
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const maintainers = ['calmskyguy'];
+            const author = context.payload.issue.user.login;
+            if (maintainers.includes(author)) {
+              return;
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: 'Thanks for the interest. Opportunities in this repository are opened by maintainers only, so the roadmap stays coherent. Please add your thoughts as a comment on the closest existing opportunity, or email hello@calmskytech.com. See the README for how this works.',
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'not_planned',
+            });

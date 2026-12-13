@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Comment on an existing opportunity
+    url: https://github.com/CalmSkyTech/roadmap/issues
+    about: Opportunities are opened by maintainers. Add your evidence as a comment on the closest one.
+  - name: Report a bug in a tool
+    url: https://github.com/CalmSkyTech
+    about: Bugs and feature requests go in the repository of the tool itself.

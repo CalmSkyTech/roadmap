@@ -1,0 +1,63 @@
+name: Opportunity
+description: A problem worth solving and the tool we would build for it (maintainers only)
+title: "OPP-XXX: "
+labels: ["opportunity"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who has it, what happens, and what it costs them.
+    validations:
+      required: true
+  - type: textarea
+    id: signals
+    attributes:
+      label: Signals
+      description: What tells us the problem is real. Link evidence. Say so if there is none yet.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in, and just as important, what is out.
+      placeholder: |
+        In:
+        - ...
+        Out:
+        - ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution
+      description: The shape of the tool, not the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and open questions
+      description: What could make this wrong or not worth it.
+    validations:
+      required: false
+  - type: dropdown
+    id: appetite
+    attributes:
+      label: Appetite
+      description: How much effort we are willing to spend. S is days, M is a few weeks, L is a quarter.
+      options:
+        - S
+        - M
+        - L
+    validations:
+      required: true
+  - type: textarea
+    id: decision-log
+    attributes:
+      label: Decision log
+      description: Date and a line for every decision that changes the scope or status.
+    validations:
+      required: false
